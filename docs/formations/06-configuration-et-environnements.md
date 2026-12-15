@@ -90,7 +90,7 @@ Ce n'est pas un oubli. `.env` s'applique à tous les environnements, `prod` comp
 
 **YAML** est un format de configuration fondé sur l'indentation. Les décalages y ont donc un sens.
 
-Le dossier [config/packages/](../../config/packages/) contient un fichier par sujet. Le nom du fichier est libre, ce qui compte est la clé de premier niveau, ici `framework:` ou `twig:`.
+Le dossier [config/packages/](../../config/packages/) contient un fichier par sujet. Le nom du fichier est libre, ce qui compte est la clé de premier niveau, ici `framework:`, `router:` ou `twig:`. La première ligne, `# yaml-language-server: ...`, est un commentaire pour l'éditeur : elle lui indique [config/schema.json](../../config/schema.json), qui décrit les options possibles.
 
 La syntaxe `when@` réserve un bloc à un environnement. Dans [config/packages/framework.yaml](../../config/packages/framework.yaml) :
 
@@ -100,12 +100,11 @@ when@test:
         test: true
 ```
 
-- `test: true` active le navigateur simulé des tests.
-- `session.storage_factory_id` utilise, en test, une session simulée.
+`test: true` active le navigateur simulé des tests, et une session simulée.
 
-`session: true`, juste au-dessus, active les sessions. Le commentaire du fichier précise qu'une session ne démarre que si on la lit ou l'écrit : ce projet ne le fait pas.
+La clé `session:`, juste au-dessus, active les sessions. Le commentaire du fichier précise qu'une session ne démarre que si on la lit ou l'écrit : ce projet ne le fait pas. `isolate_attributes: true` donne une copie des objets lus en session : pour enregistrer une modification, il faut rappeler `set()`.
 
-Dans [config/packages/routing.yaml](../../config/packages/routing.yaml), `when@prod` ajuste un réglage du routeur pour `prod`, et dans [config/packages/twig.yaml](../../config/packages/twig.yaml), `when@test` rend Twig plus strict.
+Dans [config/packages/twig.yaml](../../config/packages/twig.yaml), `when@test` rend Twig plus strict.
 
 [config/packages/cache.yaml](../../config/packages/cache.yaml) ne contient que des exemples en commentaires : les réglages par défaut suffisent.
 
@@ -115,7 +114,7 @@ Symfony compile sa configuration en PHP dans `var/cache/`, un dossier par enviro
 
 ### Les fichiers qu'on ne modifie pas
 
-- [config/reference.php](../../config/reference.php) est généré : il décrit les options disponibles.
+- [config/reference.php](../../config/reference.php) et [config/schema.json](../../config/schema.json) sont générés : ils décrivent les options disponibles.
 - [config/preload.php](../../config/preload.php) sert à une optimisation de `prod` et n'est pas utilisé à ce niveau.
 
 ### Les bundles par environnement
