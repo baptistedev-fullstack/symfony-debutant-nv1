@@ -45,14 +45,14 @@ Le dossier `vendor/` contient le code téléchargé. Il n'est pas versionné : `
 | `replace` | Déclarer inutiles certains paquets de compatibilité |
 | `scripts` | Les commandes lancées après `composer install` ou `update` |
 | `conflict` | Interdire le paquet géant `symfony/symfony` |
-| `extra.symfony.require` | Limiter tous les paquets Symfony à `8.1.*` |
+| `extra.symfony.require` | Limiter tous les paquets Symfony à `8.2.*` |
 
 ### Lire une contrainte de version
 
 | Écriture | Exemple | Sens |
 |---|---|---|
 | `>=` | `"php": ">=8.5.12"` | Cette version ou une plus récente |
-| `.*` | `"symfony/console": "8.1.*"` | N'importe quel correctif de la 8.1 |
+| `.*` | `"symfony/console": "8.2.*"` | N'importe quel correctif de la 8.2 |
 | `^` | `"phpunit/phpunit": "^13.4"` | Une version compatible : 13.4 ou plus, mais pas 14 |
 | `*` | `"ext-ctype": "*"` | N'importe quelle version |
 
@@ -64,7 +64,7 @@ Les lignes `ext-ctype` et `ext-iconv` ne sont pas des paquets : ce sont des exte
 
 ### `composer.json` contre `composer.lock`
 
-`composer.json` dit « une version 8.1 ». `composer.lock` dit « exactement la v8.1.11 ». Le fichier de verrouillage est versionné pour que tout le monde, y compris Docker et la CI, installe exactement les mêmes versions.
+`composer.json` dit « une version 8.2 ». `composer.lock` dit « exactement la v8.2.1 » pour `symfony/console`. Le fichier de verrouillage est versionné pour que tout le monde, y compris Docker et la CI, installe exactement les mêmes versions.
 
 | Commande | Lit | Effet |
 |---|---|---|
@@ -98,15 +98,32 @@ Le **pack** `symfony/test-pack` montre un autre rôle de Flex. Il a été demand
 
 La clé `auto-scripts` lance deux commandes après chaque installation : `cache:clear` vide le cache de Symfony, et `assets:install` copie les fichiers publics des bundles. Ces commandes sont aussi exécutées à la construction de l'image Docker.
 
+### Mettre à jour Symfony
+
+Symfony publie une version mineure tous les six mois, en mai et en novembre. Passer de la 8.1 à la 8.2 demande trois gestes, sur une branche `chore/maj-symfony-8.2` :
+
+1. Dans [composer.json](../../composer.json), remplacer `8.1.*` par `8.2.*` sur chaque paquet **et** dans `extra.symfony.require`. Oublier ce dernier bloque les paquets Symfony indirects en 8.1.
+2. Lancer `composer update`, puis les tests. [phpunit.dist.xml](../../phpunit.dist.xml) contient `failOnDeprecation="true"` : un usage que Symfony prévoit de supprimer fait échouer la suite.
+3. Commiter, puis lancer `composer recipes` et `composer recipes:update` pour chaque recette marquée `update available`.
+
+`composer update` change le code dans `vendor/`, mais pas vos fichiers de configuration. `recipes:update` s'en occupe : il compare l'ancienne recette à la nouvelle et applique la différence chez vous, comme une fusion Git. D'où deux précautions :
+
+- **Commiter avant.** La commande l'exige, et `git diff` montre alors exactement ce qu'elle a changé.
+- **Chercher les conflits après.** Si vous aviez modifié les mêmes lignes, la commande laisse des marqueurs `<<<<<<<` dans le fichier. Ici, c'est arrivé à [templates/base.html.twig](../../templates/base.html.twig), où nous avons gardé notre version. `git grep '<<<<<<<'` les trouve tous.
+
+Relisez aussi ce que la recette propose. Celle de la 8.2 autorise à commiter les clés secrètes de `dev` et de `test`. Ce projet les ignore toutes, grâce à la dernière ligne de [.gitignore](../../.gitignore) : quand deux règles se contredisent, la dernière l'emporte.
+
+Si les tests échouent avec une classe introuvable juste après la mise à jour, le cache compilé date de l'ancienne version. `php bin/console cache:clear --env=test` le reconstruit.
+
 ## Commandes officielles utilisées
 
 Le projet a été créé ainsi :
 
 ```bash
-symfony new Debutant-Nv1 --version=8.1
+symfony new Debutant-Nv1 --version=8.2
 ```
 
-Crée un projet Symfony 8.1 minimal avec le Symfony CLI, dépôt Git inclus.
+Crée un projet Symfony 8.2 minimal avec le Symfony CLI, dépôt Git inclus. Ce dépôt a en fait été créé en 8.1, puis mis à jour.
 
 ```bash
 composer require symfony/twig-bundle symfony/asset
