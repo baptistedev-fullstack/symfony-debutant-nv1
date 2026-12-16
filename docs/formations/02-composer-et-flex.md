@@ -64,7 +64,7 @@ Les lignes `ext-ctype` et `ext-iconv` ne sont pas des paquets : ce sont des exte
 
 ### `composer.json` contre `composer.lock`
 
-`composer.json` dit « une version 8.2 ». `composer.lock` dit « exactement la v8.2.1 » pour `symfony/console`. Le fichier de verrouillage est versionné pour que tout le monde, y compris Docker et la CI, installe exactement les mêmes versions.
+`composer.json` dit « une version 8.2 ». `composer.lock` dit « exactement la v8.2.2 » pour `symfony/console`. Le fichier de verrouillage est versionné pour que tout le monde, y compris Docker et la CI, installe exactement les mêmes versions.
 
 | Commande | Lit | Effet |
 |---|---|---|

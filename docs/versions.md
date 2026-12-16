@@ -22,14 +22,14 @@ Les paquets Symfony n'ont pas tous le même numéro de correctif, par exemple `s
 
 | Paquet | Version | Rôle |
 |---|---|---|
-| `symfony/asset` | v8.2.0 | La fonction `asset()`, qui donne l'URL de la feuille de style |
-| `symfony/console` | v8.2.1 | Les commandes `bin/console` |
-| `symfony/dotenv` | v8.2.1 | La lecture des fichiers `.env` |
+| `symfony/asset` | v8.2.2 | La fonction `asset()`, qui donne l'URL de la feuille de style |
+| `symfony/console` | v8.2.2 | Les commandes `bin/console` |
+| `symfony/dotenv` | v8.2.2 | La lecture des fichiers `.env` |
 | `symfony/flex` | v2.12.0 | Le plugin Composer qui applique les recettes |
-| `symfony/framework-bundle` | v8.2.1 | Le cœur de Symfony : Kernel, contrôleurs, configuration |
+| `symfony/framework-bundle` | v8.2.2 | Le cœur de Symfony : Kernel, contrôleurs, configuration |
 | `symfony/runtime` | v8.2.1 | Le démarrage de l'application depuis `public/index.php` |
 | `symfony/twig-bundle` | v8.2.1 | L'intégration de Twig |
-| `symfony/yaml` | v8.2.1 | La lecture des fichiers YAML et `lint:yaml` |
+| `symfony/yaml` | v8.2.2 | La lecture des fichiers YAML et `lint:yaml` |
 
 `composer.json` exige aussi deux extensions de PHP, `ext-ctype` et `ext-iconv`, présentes dans l'image Docker.
 
@@ -38,7 +38,7 @@ Les paquets Symfony n'ont pas tous le même numéro de correctif, par exemple `s
 | Paquet | Version | Rôle |
 |---|---|---|
 | `phpunit/phpunit` | 13.5.2 | Le lancement des tests |
-| `symfony/browser-kit` | v8.2.1 | Le navigateur simulé des tests fonctionnels |
+| `symfony/browser-kit` | v8.2.2 | Le navigateur simulé des tests fonctionnels |
 | `symfony/css-selector` | v8.2.1 | Les sélecteurs CSS dans les assertions |
 | `symfony/maker-bundle` | 1.68.0 | Les commandes `make:*` qui génèrent du code |
 
