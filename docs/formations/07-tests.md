@@ -82,19 +82,29 @@ public static function malformedSlugs(): iterable
 
 `yield` fournit les valeurs une par une. Chaque ligne a un nom, affiché en cas d'échec, et ses valeurs deviennent les arguments `$path` et `$raw` du test. `%3Cscript%3E` est la forme encodée de `<script>` dans une URL.
 
-### Pourquoi `debug => false` dans le test des slugs malformés
+### Voir la page d'erreur des visiteurs
 
-Ce test vérifie deux choses : la réponse est une 404, et **la valeur envoyée dans l'URL n'est pas recopiée dans la page**. Une page qui recopie ce que l'utilisateur envoie est le point de départ d'une faille XSS.
+Le test des slugs malformés vérifie deux choses : la réponse est une 404, et **la valeur envoyée dans l'URL n'est pas recopiée dans la page**. Une page qui recopie ce que l'utilisateur envoie est le point de départ d'une faille XSS.
+
+Par défaut, l'environnement `test` a le débogage activé. Symfony renvoie alors sa page d'erreur de développement, qui affiche l'URL demandée et contient ses propres balises `<script>`. Le test échouerait pour une raison qui n'a rien à voir avec le comportement à vérifier.
+
+[tests/VisitorErrorPageListener.php](../../tests/VisitorErrorPageListener.php) règle ce problème :
 
 ```php
-$client = static::createClient(['debug' => false]);
+#[AsEventListener(event: KernelEvents::REQUEST, priority: 4096)]
+public function hideException(RequestEvent $event): void
+{
+    $event->getRequest()->attributes->set('showException', false);
+}
 ```
 
-Par défaut, l'environnement `test` a le débogage activé. Dans ce cas, Symfony renvoie sa page d'erreur de développement, qui affiche le message de l'exception, avec l'URL demandée, et qui contient ses propres balises `<script>`. Le test échouerait donc pour une raison qui n'a rien à voir avec le comportement à vérifier : c'est ce qui se passe si on remet `true`, pour les deux jeux de données.
+Symfony appelle cette méthode au début de chaque requête. Elle pose `showException` à `false`, une valeur que Symfony lit avant d'afficher une erreur. Il renvoie alors la page générique, celle que recevrait un visiteur sur un site en `prod` : elle indique seulement `The server returned a "404 Not Found".`
 
-Avec `debug => false`, le Kernel démarre sans débogage. Symfony renvoie alors la page générique, celle que recevrait un visiteur sur un site en `prod` : elle indique seulement `The server returned a "404 Not Found".` Le test porte ainsi sur ce que voit réellement un visiteur.
+Cette classe n'existe que pour les tests : le bloc `when@test` de [config/services.yaml](../../config/services.yaml) ne la déclare que dans cet environnement.
 
-`testUnknownSlugReturns404`, qui utilise `/projets/inconnu`, n'a pas besoin de ce réglage : il ne vérifie que le statut.
+**Le piège de `['debug' => false]`.** `createClient(['debug' => false])` montre aussi la page des visiteurs, et c'est plus court. Mais sans le débogage, Symfony ne vérifie plus si vos fichiers ont changé : il garde les routes et les templates déjà compilés dans `var/cache/test/`. Vous cassez une route, et le test reste vert, car il lit l'ancienne version. La CI ne le montre pas : elle part toujours d'un cache vide. Ce test utilisait ce réglage, et il est resté vert sur une page qui recopiait le slug.
+
+`testUnknownSlugReturns404`, qui utilise `/projets/inconnu`, ne vérifie que le statut : la page affichée ne change rien pour lui.
 
 Pendant les tests, des lignes `[error] Uncaught PHP Exception` s'affichent. C'est le journal de Symfony qui note les 404 provoquées volontairement, ce n'est pas un échec. Seul le résumé final de PHPUnit compte.
 
@@ -153,5 +163,5 @@ Génère le squelette d'une classe de test. `HomeControllerTest` en vient, avec 
 - Un test fonctionnel simule une requête et vérifie la réponse, sans serveur réel.
 - Un test : préparer, agir, vérifier.
 - Un fournisseur de données évite de recopier un test pour chaque cas.
-- `debug => false` fait tester la page d'erreur qu'un visiteur verrait, pas celle du développeur.
+- Un test de page d'erreur garde le débogage et montre la page des visiteurs. Avec `['debug' => false]`, il pourrait lire un ancien cache.
 - Une fonctionnalité n'est pas finie tant qu'un test ne la prouve pas.

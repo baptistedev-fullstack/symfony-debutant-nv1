@@ -45,7 +45,7 @@ class ProjectControllerTest extends WebTestCase
     #[DataProvider('malformedSlugs')]
     public function testMalformedSlugReturns404(string $path, string $raw): void
     {
-        $client = static::createClient(['debug' => false]);
+        $client = static::createClient();
         $client->request('GET', $path);
 
         self::assertResponseStatusCodeSame(404);
