@@ -61,7 +61,7 @@ Voir [la fiche sur la configuration](formations/06-configuration-et-environnemen
 | [bundles.php](../config/bundles.php) | Les bundles actifs par environnement | Flex |
 | [routes.yaml](../config/routes.yaml) | Le chargement des routes par attributs | Recette |
 | [routes/framework.yaml](../config/routes/framework.yaml) | La route d'aperçu des erreurs, en `dev` | Recette |
-| [services.yaml](../config/services.yaml) | La déclaration des classes de `src/` comme services | Recette |
+| [services.yaml](../config/services.yaml) | La déclaration des classes de `src/` comme services, et celle de l'écouteur des tests | Recette, puis adapté |
 | [preload.php](../config/preload.php) | Une optimisation de `prod`, inutilisée ici | Recette |
 | [reference.php](../config/reference.php) | La description des options, à ne pas modifier | Généré |
 | [schema.json](../config/schema.json) | La même description pour les éditeurs : elle active l'autocomplétion des fichiers YAML | Généré |
@@ -121,6 +121,7 @@ Il n'y a pas de `base-de-donnees.md` : ce niveau n'a pas de base.
 | Fichier | Rôle |
 |---|---|
 | [bootstrap.php](../tests/bootstrap.php) | Le démarrage des tests |
+| [VisitorErrorPageListener.php](../tests/VisitorErrorPageListener.php) | Montre les pages d'erreur des visiteurs pendant les tests |
 | [Controller/HomeControllerTest.php](../tests/Controller/HomeControllerTest.php) | Les tests de la page d'accueil |
 | [Controller/ProjectControllerTest.php](../tests/Controller/ProjectControllerTest.php) | Les tests des pages de projets |
 | [Controller/LayoutTest.php](../tests/Controller/LayoutTest.php) | Les tests de la mise en page |
