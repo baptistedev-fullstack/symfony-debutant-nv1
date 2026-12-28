@@ -121,6 +121,7 @@ Il n'y a pas de `base-de-donnees.md` : ce niveau n'a pas de base.
 | Fichier | Rôle |
 |---|---|
 | [bootstrap.php](../tests/bootstrap.php) | Le démarrage des tests |
+| [TrustedHostsTest.php](../tests/TrustedHostsTest.php) | Un hôte inconnu est refusé, les deux noms locaux sont acceptés |
 | [VisitorErrorPageListener.php](../tests/VisitorErrorPageListener.php) | Montre les pages d'erreur des visiteurs pendant les tests |
 | [Controller/HomeControllerTest.php](../tests/Controller/HomeControllerTest.php) | Les tests de la page d'accueil |
 | [Controller/ProjectControllerTest.php](../tests/Controller/ProjectControllerTest.php) | Les tests des pages de projets |
