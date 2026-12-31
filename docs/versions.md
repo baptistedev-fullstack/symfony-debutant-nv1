@@ -18,6 +18,8 @@ La CI demande PHP `8.5` : elle reçoit la dernière version disponible de cette 
 
 Les paquets Symfony n'ont pas tous le même numéro de correctif, par exemple `symfony/asset` et `symfony/console` ci-dessous. C'est normal : un composant sans changement ne reçoit pas de nouvelle version. La commande `php bin/console about` donne la version du framework.
 
+**Un paquet du système n'a pas de version figée : `linux-libc-dev`.** Il vient de l'image de base et contient des fichiers du noyau Linux, utiles à la compilation. Des failles y ont été corrigées après la construction de cette image. Le `Dockerfile` installe donc la version la plus récente, celle du jour de la construction. La ligne est à retirer quand une image de base plus récente contient la correction.
+
 ## Paquets de production (`require`)
 
 | Paquet | Version | Rôle |
